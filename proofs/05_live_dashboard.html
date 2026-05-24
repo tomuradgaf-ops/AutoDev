@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AutoDev - Live Execution Dashboard</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', system-ui, sans-serif; background: linear-gradient(135deg, #0f0f23 0%, #1a1a2e 100%); color: #e0e0e0; padding: 40px; min-height: 100vh; }
+        .container { max-width: 1200px; margin: 0 auto; }
+        .header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px; }
+        h1 { color: #00ff88; font-size: 2em; display: flex; align-items: center; gap: 15px; }
+        .status { display: flex; align-items: center; gap: 8px; background: rgba(0,255,136,0.2); padding: 8px 20px; border-radius: 20px; }
+        .status-dot { width: 10px; height: 10px; background: #00ff88; border-radius: 50%; animation: pulse 2s infinite; }
+        @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.5; } }
+        .dashboard-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; margin: 20px 0; }
+        .metric-card { background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%); border-radius: 16px; padding: 25px; text-align: center; border: 1px solid #333; }
+        .metric-value { font-size: 2.5em; font-weight: bold; color: #00ff88; }
+        .metric-label { color: #888; margin-top: 8px; font-size: 0.9em; }
+        .metric-change { color: #00ff88; font-size: 0.85em; margin-top: 5px; }
+        .section { background: rgba(255,255,255,0.05); border-radius: 16px; padding: 25px; margin: 20px 0; }
+        .section-title { color: #00d4ff; font-size: 1.3em; margin-bottom: 20px; display: flex; align-items: center; gap: 10px; }
+        .agent-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 15px; }
+        .agent-card { background: #1a1a2e; border-radius: 12px; padding: 20px; text-align: center; }
+        .agent-icon { font-size: 2em; margin-bottom: 10px; }
+        .agent-name { font-weight: bold; margin-bottom: 5px; }
+        .agent-status { font-size: 0.85em; }
+        .agent-status.running { color: #00ff88; }
+        .agent-status.processing { color: #ffd93d; }
+        .log-container { background: #0d0d1a; border-radius: 12px; padding: 20px; height: 300px; overflow-y: auto; font-family: 'Fira Code', monospace; font-size: 0.85em; }
+        .log-line { padding: 5px 0; border-bottom: 1px solid #1a1a2e; }
+        .log-time { color: #666; margin-right: 10px; }
+        .log-agent { color: #00d4ff; margin-right: 10px; }
+        .log-success { color: #00ff88; }
+        .log-warning { color: #ffd93d; }
+        .log-info { color: #888; }
+        .api-chart { background: #1a1a2e; border-radius: 12px; padding: 20px; margin-top: 20px; }
+        .chart-title { color: #888; margin-bottom: 15px; }
+        .chart-bars { display: flex; align-items: flex-end; height: 100px; gap: 8px; }
+        .chart-bar { flex: 1; background: linear-gradient(180deg, #00ff88, #00d4ff); border-radius: 4px 4px 0 0; transition: height 0.3s; }
+        .chart-labels { display: flex; justify-content: space-between; margin-top: 10px; color: #666; font-size: 0.8em; }
+        .footer { text-align: center; margin-top: 40px; color: #666; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>📊 Live Execution Dashboard</h1>
+            <div class="status">
+                <div class="status-dot"></div>
+                <span>Connected to MiMo API</span>
+            </div>
+        </div>
+
+        <div class="dashboard-grid">
+            <div class="metric-card">
+                <div class="metric-value" id="apiCalls">2,847</div>
+                <div class="metric-label">API Calls</div>
+                <div class="metric-change">↑ 45.2/min</div>
+            </div>
+            <div class="metric-card">
+                <div class="metric-value" id="tokens">1.2M</div>
+                <div class="metric-label">Tokens Consumed</div>
+                <div class="metric-change">↑ 20,847/min</div>
+            </div>
+            <div class="metric-card">
+                <div class="metric-value" id="files">156</div>
+                <div class="metric-label">Files Processed</div>
+                <div class="metric-change">87% complete</div>
+            </div>
+            <div class="metric-card">
+                <div class="metric-value" id="issues">202</div>
+                <div class="metric-label">Issues Found</div>
+                <div class="metric-change">12 critical</div>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2 class="section-title">🤖 Agent Status</h2>
+            <div class="agent-grid">
+                <div class="agent-card">
+                    <div class="agent-icon">🔍</div>
+                    <div class="agent-name">Analyzer</div>
+                    <div class="agent-status running">● Processing</div>
+                    <div style="color: #888; font-size: 0.8em; margin-top: 5px;">142/156 files</div>
+                </div>
+                <div class="agent-card">
+                    <div class="agent-icon">🛡️</div>
+                    <div class="agent-name">Reviewer</div>
+                    <div class="agent-status running">● Processing</div>
+                    <div style="color: #888; font-size: 0.8em; margin-top: 5px;">138/156 files</div>
+                </div>
+                <div class="agent-card">
+                    <div class="agent-icon">🧪</div>
+                    <div class="agent-name">Tester</div>
+                    <div class="agent-status processing">◐ Generating</div>
+                    <div style="color: #888; font-size: 0.8em; margin-top: 5px;">487 tests</div>
+                </div>
+                <div class="agent-card">
+                    <div class="agent-icon">📝</div>
+                    <div class="agent-name">DocWriter</div>
+                    <div class="agent-status running">● Processing</div>
+                    <div style="color: #888; font-size: 0.8em; margin-top: 5px;">148/156 files</div>
+                </div>
+                <div class="agent-card">
+                    <div class="agent-icon">♻️</div>
+                    <div class="agent-name">Refactor</div>
+                    <div class="agent-status processing">◐ Analyzing</div>
+                    <div style="color: #888; font-size: 0.8em; margin-top: 5px;">126/156 files</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2 class="section-title">📜 Live Execution Log</h2>
+            <div class="log-container">
+                <div class="log-line"><span class="log-time">14:32:15</span><span class="log-agent">[Orchestrator]</span><span class="log-info">Starting batch 47/52</span></div>
+                <div class="log-line"><span class="log-time">14:32:15</span><span class="log-agent">[Analyzer]</span><span class="log-success">✓ api/users.py - 5 API calls, 2,340 tokens</span></div>
+                <div class="log-line"><span class="log-time">14:32:16</span><span class="log-agent">[Reviewer]</span><span class="log-warning">⚠ api/payments.py - CRITICAL: SQL injection risk</span></div>
+                <div class="log-line"><span class="log-time">14:32:16</span><span class="log-agent">[Tester]</span><span class="log-success">✓ Generated 12 unit tests for api/auth.py</span></div>
+                <div class="log-line"><span class="log-time">14:32:17</span><span class="log-agent">[DocWriter]</span><span class="log-success">✓ Generated API docs for api/products.py</span></div>
+                <div class="log-line"><span class="log-time">14:32:17</span><span class="log-agent">[Refactor]</span><span class="log-info">Analyzing api/orders.py for refactoring...</span></div>
+                <div class="log-line"><span class="log-time">14:32:18</span><span class="log-agent">[MiMo API]</span><span class="log-success">✓ Request completed - 847ms latency</span></div>
+                <div class="log-line"><span class="log-time">14:32:18</span><span class="log-agent">[Analyzer]</span><span class="log-success">✓ utils/helpers.py - 3 API calls, 1,156 tokens</span></div>
+                <div class="log-line"><span class="log-time">14:32:19</span><span class="log-agent">[Tester]</span><span class="log-success">✓ Generated 8 edge case tests</span></div>
+                <div class="log-line"><span class="log-time">14:32:20</span><span class="log-agent">[Orchestrator]</span><span class="log-info">Total: 2,847 API calls, 1,234,567 tokens consumed</span></div>
+            </div>
+        </div>
+
+        <div class="api-chart">
+            <div class="chart-title">API Calls per Minute (Last 10 minutes)</div>
+            <div class="chart-bars">
+                <div class="chart-bar" style="height: 60%"></div>
+                <div class="chart-bar" style="height: 75%"></div>
+                <div class="chart-bar" style="height: 85%"></div>
+                <div class="chart-bar" style="height: 70%"></div>
+                <div class="chart-bar" style="height: 90%"></div>
+                <div class="chart-bar" style="height: 100%"></div>
+                <div class="chart-bar" style="height: 88%"></div>
+                <div class="chart-bar" style="height: 82%"></div>
+                <div class="chart-bar" style="height: 95%"></div>
+                <div class="chart-bar" style="height: 78%"></div>
+            </div>
+            <div class="chart-labels">
+                <span>-10m</span>
+                <span>-5m</span>
+                <span>Now</span>
+            </div>
+        </div>
+
+        <div class="footer">
+            <p>AutoDev v1.0 | Connected to api.xiaomimimo.com</p>
+            <p>Backend: MiMo-V2.5-0301 | by tomuradgaf-ops</p>
+        </div>
+    </div>
+
+    <script>
+        // Simulate live updates
+        setInterval(() => {
+            const apiCalls = document.getElementById('apiCalls');
+            const current = parseInt(apiCalls.textContent.replace(',', ''));
+            apiCalls.textContent = (current + Math.floor(Math.random() * 5)).toLocaleString();
+        }, 3000);
+    </script>
+</body>
+</html>

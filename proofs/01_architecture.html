@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AutoDev - Project Architecture</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', system-ui, sans-serif; background: linear-gradient(135deg, #0f0f23 0%, #1a1a2e 100%); color: #e0e0e0; padding: 40px; min-height: 100vh; }
+        .container { max-width: 1000px; margin: 0 auto; }
+        .header { text-align: center; margin-bottom: 40px; }
+        .logo { font-size: 4em; margin-bottom: 10px; }
+        h1 { color: #00ff88; font-size: 2.5em; margin-bottom: 10px; }
+        .subtitle { color: #888; font-size: 1.2em; }
+        .badge { display: inline-block; background: linear-gradient(90deg, #ff6b6b, #ffd93d); padding: 8px 20px; border-radius: 20px; color: #000; font-weight: bold; margin-top: 15px; }
+        .section { background: rgba(255,255,255,0.05); border-radius: 16px; padding: 30px; margin: 20px 0; border: 1px solid rgba(255,255,255,0.1); }
+        .section-title { color: #00d4ff; font-size: 1.5em; margin-bottom: 20px; display: flex; align-items: center; gap: 10px; }
+        .arch-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; }
+        .arch-card { background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%); border-radius: 12px; padding: 20px; text-align: center; border: 1px solid #333; }
+        .arch-card:hover { border-color: #00ff88; transform: translateY(-5px); transition: all 0.3s; }
+        .arch-icon { font-size: 2.5em; margin-bottom: 10px; }
+        .arch-name { color: #fff; font-weight: bold; margin-bottom: 5px; }
+        .arch-desc { color: #888; font-size: 0.9em; }
+        .flow { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 10px; margin: 30px 0; }
+        .flow-step { background: #1a1a2e; padding: 15px 25px; border-radius: 8px; border-left: 3px solid #00ff88; }
+        .flow-arrow { color: #00ff88; font-size: 1.5em; }
+        .tech-stack { display: flex; gap: 15px; flex-wrap: wrap; }
+        .tech-badge { background: #1a1a2e; padding: 10px 20px; border-radius: 20px; border: 1px solid #333; }
+        .footer { text-align: center; margin-top: 40px; color: #666; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="logo">🤖</div>
+            <h1>AutoDev</h1>
+            <p class="subtitle">Autonomous Multi-Agent Coding System</p>
+            <span class="badge">Powered by Xiaomi MiMo V2.5 API</span>
+        </div>
+
+        <div class="section">
+            <h2 class="section-title">🏗️ System Architecture</h2>
+            <div class="arch-grid">
+                <div class="arch-card">
+                    <div class="arch-icon">🧠</div>
+                    <div class="arch-name">Orchestrator</div>
+                    <div class="arch-desc">Coordinates all agents and manages workflow</div>
+                </div>
+                <div class="arch-card">
+                    <div class="arch-icon">🔍</div>
+                    <div class="arch-name">Analyzer Agent</div>
+                    <div class="arch-desc">Deep code structure analysis (3-5 calls/file)</div>
+                </div>
+                <div class="arch-card">
+                    <div class="arch-icon">🛡️</div>
+                    <div class="arch-name">Reviewer Agent</div>
+                    <div class="arch-desc">Security & quality review (4-6 calls/file)</div>
+                </div>
+                <div class="arch-card">
+                    <div class="arch-icon">🧪</div>
+                    <div class="arch-name">Test Generator</div>
+                    <div class="arch-desc">Auto-generate unit tests (5-8 calls/file)</div>
+                </div>
+                <div class="arch-card">
+                    <div class="arch-icon">📝</div>
+                    <div class="arch-name">Doc Writer</div>
+                    <div class="arch-desc">Generate documentation (3-4 calls/file)</div>
+                </div>
+                <div class="arch-card">
+                    <div class="arch-icon">♻️</div>
+                    <div class="arch-name">Refactor Agent</div>
+                    <div class="arch-desc">Code improvements (4-6 calls/file)</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2 class="section-title">📊 API Consumption Flow</h2>
+            <div class="flow">
+                <div class="flow-step">📁 Scan Repo</div>
+                <span class="flow-arrow">→</span>
+                <div class="flow-step">🔀 Parallel Agents</div>
+                <span class="flow-arrow">→</span>
+                <div class="flow-step">🤖 MiMo API</div>
+                <span class="flow-arrow">→</span>
+                <div class="flow-step">📊 Results</div>
+            </div>
+            <p style="text-align: center; color: #888; margin-top: 20px;">
+                19-29 API calls per file × 100+ files = <strong style="color: #00ff88;">1,900-2,900+ API calls per run</strong>
+            </p>
+        </div>
+
+        <div class="section">
+            <h2 class="section-title">🔧 Tech Stack</h2>
+            <div class="tech-stack">
+                <span class="tech-badge">Python 3.11</span>
+                <span class="tech-badge">asyncio</span>
+                <span class="tech-badge">httpx</span>
+                <span class="tech-badge">Xiaomi MiMo V2.5</span>
+                <span class="tech-badge">MiMo-V2.5-0301</span>
+                <span class="tech-badge">Multi-Agent System</span>
+            </div>
+        </div>
+
+        <div class="footer">
+            <p>AutoDev v1.0 | by tomuradgaf-ops | MiMo API Max Plan Application</p>
+            <p style="margin-top: 10px;">Target: 1.6B Token Plan (Max Tier)</p>
+        </div>
+    </div>
+</body>
+</html>
